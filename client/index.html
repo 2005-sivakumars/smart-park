@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPark - Smart Car Parking System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header id="main-header" class="hidden">
+        <div class="nav-container">
+            <div class="logo" id="main-logo" style="cursor: pointer;">
+                <i class="fas fa-car"></i>
+                <span>SmartPark</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" data-page="locations"><i class="fas fa-search-location"></i> Find Parking</a></li>
+                    <li><a href="#" data-page="mechanics"><i class="fas fa-wrench"></i> Mechanics</a></li>
+                    <li><a href="#" data-page="wallet"><i class="fas fa-wallet"></i> Wallet</a></li>
+                    <li><a href="#" data-page="profile" id="user-profile-link"><i class="fas fa-user-circle"></i> Profile</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Page (Splash) -->
+        <section id="home-page" class="page active splash-bg">
+            <div class="home-card animate-fade">
+                <h2 class="welcome-title">Welcome to SmartPark</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-bolt"></i>
+                        <h3>Easy Parking</h3>
+                        <p>Find and book parking spots in high-traffic areas with ease</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Real-time Availability</h3>
+                        <p>View real-time parking slot availability in your desired location</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-qrcode"></i>
+                        <h3>QR Access</h3>
+                        <p>Contactless entry and exit with QR code verification</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-wallet"></i>
+                        <h3>Easy Payments</h3>
+                        <p>Multiple payment options including wallet and online payments</p>
+                    </div>
+                </div>
+                <button id="get-started-btn" class="btn btn-primary get-started-btn">Get Started <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </section>
+
+        <!-- Registration Page -->
+        <section id="registration-page" class="page hidden">
+            <div class="registration-card animate-fade">
+                <h2>Create Your Account</h2>
+                <form id="registration-form">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <div class="input-with-icon">
+                            <i class="far fa-user"></i>
+                            <input type="text" id="reg-name" placeholder="John Doe" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <div class="input-with-icon">
+                            <i class="far fa-envelope"></i>
+                            <input type="email" id="reg-email" placeholder="john@example.com" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Address</label>
+                        <div class="input-with-icon">
+                            <i class="far fa-map"></i>
+                            <input type="text" id="reg-address" placeholder="Your complete address" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Aadhar Number</label>
+                        <div class="input-with-icon">
+                            <i class="far fa-id-card"></i>
+                            <input type="text" id="reg-aadhar" placeholder="XXXX-XXXX-XXXX" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Parking Locations Page -->
+        <section id="locations-page" class="page hidden">
+            <div class="container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                    <h2 style="font-weight: 800; color: var(--navy-blue);">Available Parking Locations</h2>
+                    <div class="search-bar" style="margin-bottom: 0; width: 300px; padding: 0 15px; border-radius: 12px; background: white; border: 1px solid var(--border-color); display: flex; align-items: center;">
+                        <i class="fas fa-search" style="color: var(--text-muted);"></i>
+                        <input type="text" id="location-search" placeholder="Search..." style="border: none; padding: 10px; width: 100%; outline: none; font-size: 0.9rem;">
+                    </div>
+                </div>
+                <div id="locations-grid" class="locations-grid">
+                    <!-- Cards loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Slots View -->
+        <section id="slots-page" class="page hidden">
+            <div class="container">
+                <button class="btn-back" id="back-to-locations"><i class="fas fa-arrow-left"></i> Back to Locations</button>
+                <h2 style="font-weight: 800; color: var(--navy-blue); margin: 20px 0;">Select Parking Slot</h2>
+                
+                <div class="legend" style="display: flex; gap: 20px; margin-bottom: 20px;">
+                    <div style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600;"><span style="width: 12px; height: 12px; border-radius: 3px; background: #10b981;"></span> Available</div>
+                    <div style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600;"><span style="width: 12px; height: 12px; border-radius: 3px; background: #ef4444;"></span> Occupied</div>
+                    <div style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600;"><span style="width: 12px; height: 12px; border-radius: 3px; background: var(--navy-blue);"></span> Selected</div>
+                </div>
+
+                <div id="slots-grid" class="parking-grid-refined">
+                    <!-- Slots loaded dynamically -->
+                </div>
+
+                <div class="booking-details-footer animate-fade">
+                    <h3 style="margin-bottom: 20px; font-weight: 700;">Booking Details</h3>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                        <span style="font-weight: 500;">Selected Slot:</span>
+                        <span id="selected-slot-label" style="font-weight: 700; color: var(--navy-blue);">None</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                        <span style="font-weight: 500;">Duration:</span>
+                        <select id="booking-duration" style="padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-color); outline: none;">
+                            <option value="1">1 hour</option>
+                            <option value="2">2 hours</option>
+                            <option value="3">3 hours</option>
+                            <option value="5">5 hours</option>
+                        </select>
+                    </div>
+                    <button id="confirm-booking-btn" class="btn btn-primary btn-block" disabled>Confirm Booking</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Page -->
+        <section id="profile-page" class="page hidden">
+            <div class="container profile-container animate-fade">
+                <div class="profile-card">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3 id="profile-name">User Name</h3>
+                    <p id="profile-email">email@example.com</p>
+                </div>
+                
+                <div class="history-section">
+                    <h3>Booking History</h3>
+                    <div id="booking-history-list">
+                        <!-- History items -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wallet Page -->
+        <section id="wallet-page" class="page hidden">
+            <div class="container animate-fade">
+                <div class="wallet-full-card">
+                    <div class="wallet-header-main">
+                        <div class="wallet-icon-large">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <h2>Smart Wallet</h2>
+                        <p>Manage your parking credits and payments securely.</p>
+                    </div>
+                    
+                    <div class="balance-display-main">
+                        <span class="label">Current Balance</span>
+                        <div class="amount">₹<span id="wallet-page-balance">0.00</span></div>
+                    </div>
+
+                    <div class="wallet-actions">
+                        <button class="btn btn-primary btn-lg" id="wallet-add-money-btn">
+                            <i class="fas fa-plus-circle"></i> Add Money
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mechanics Page -->
+        <section id="mechanics-page" class="page hidden">
+            <div class="container">
+                <h2 style="font-weight: 800; color: var(--navy-blue); margin-bottom: 30px;">Nearby Mechanics</h2>
+                <div id="mechanics-grid" class="mechanics-grid">
+                    <!-- Cards loaded dynamically -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="modal">
+        <div class="modal-content payment-modal-content animate-scale">
+            <span class="close-btn" id="close-payment-modal">&times;</span>
+            <div class="payment-header">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Secure Payment</h3>
+            </div>
+            
+            <div class="amount-input-group">
+                <label>Enter Amount (₹)</label>
+                <input type="number" id="payment-amount" placeholder="500" min="10">
+            </div>
+
+            <div class="payment-methods">
+                <label>Select Payment Method</label>
+                <div class="method-options">
+                    <div class="method-item selected" data-method="upi">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>UPI</span>
+                    </div>
+                    <div class="method-item" data-method="card">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Card</span>
+                    </div>
+                    <div class="method-item" data-method="voucher">
+                        <i class="fas fa-ticket-alt"></i>
+                        <span>Voucher</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="payment-method-details" class="method-details">
+                <!-- Dynamic based on selection -->
+                <div id="upi-details" class="method-detail-view active">
+                    <input type="text" placeholder="Enter UPI ID (e.g., user@upi)">
+                </div>
+                <div id="card-details" class="method-detail-view hidden">
+                    <input type="text" placeholder="Card Number">
+                    <div style="display: flex; gap: 10px; margin-top: 10px;">
+                        <input type="text" placeholder="MM/YY" style="flex: 1;">
+                        <input type="text" placeholder="CVV" style="flex: 1;">
+                    </div>
+                </div>
+                <div id="voucher-details" class="method-detail-view hidden">
+                    <input type="text" placeholder="Enter Voucher Code">
+                </div>
+            </div>
+
+            <button id="final-pay-btn" class="btn btn-primary btn-block" style="margin-top: 20px;">
+                Complete Payment
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

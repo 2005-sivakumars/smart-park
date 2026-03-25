@@ -1,0 +1,4 @@
+node_modules/
+database/parking.db
+.DS_Store
+.env
